@@ -30,6 +30,11 @@ for arch in x64 x86; do
         exit 1
     fi
     unzip -j -q "$archive" '*/bin/wdi-simple.exe' -d "$windows_root/bin/$arch"
+    if [[ "$arch" == "x64" ]]; then
+        # Zadig is the libwdi GUI driver installer. Ship the x64 build so
+        # users can manually (re)install WinUSB drivers for any JTAG cable.
+        unzip -j -q "$archive" '*/bin/zadig.exe' -d "$windows_root/bin/$arch"
+    fi
 done
 copy_docs "$windows_root"
 
